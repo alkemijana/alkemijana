@@ -1673,6 +1673,13 @@ footer { border-top: 1px solid var(--border); padding: 3rem 2rem 2rem; text-alig
 
 .ap-actions { display: flex; gap: 0.8rem; margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
 .ap-btn { padding: 0.6rem 1.4rem; font-family: 'Quicksand', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; border: 1px solid; cursor: pointer; transition: all 0.3s; }
+.astro-downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.8rem; margin-bottom: 1.2rem; }
+.astro-downloads:empty { display: none; }
+.astro-dl-card { border: 1px solid var(--border); padding: 0.9rem 1rem; background: rgba(168, 144, 208, 0.04); }
+.astro-dl-card h4 { margin: 0 0 0.7rem; font-family: 'Quicksand', sans-serif; font-size: 0.85rem; letter-spacing: 0.08em; color: var(--lavender); }
+.astro-dl-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.astro-dl-actions .ap-btn { text-decoration: none; display: inline-flex; align-items: center; }
+.astro-dl-note { margin: 0.6rem 0 0; color: var(--text-muted); font-size: 0.85rem; line-height: 1.45; }
 .ap-btn-save   { background: var(--lavender); color: var(--bg-deep); border-color: var(--lavender); }
 @media (hover: hover) {
   .ap-btn-save:hover { background: var(--silver-bright); }

@@ -5,6 +5,7 @@ const USER = '[a-z0-9._-]{3,32}';
 const DEVICE = '[a-zA-Z0-9._-]{1,128}';
 const ROUTES = [
   ['GET', /^users$/],
+  ['GET', /^downloads$/],
   ['POST', /^users$/],
   ['DELETE', new RegExp(`^users/${USER}$`)],
   ['GET', new RegExp(`^users/${USER}/devices$`)],

@@ -37,7 +37,7 @@ function astroButton(parent, text, action) {
 function astroClearAdmin() {
   astroView++;
   astroUsers = [];
-  for (const id of ['secret', 'users', 'detail', 'message']) {
+  for (const id of ['secret', 'users', 'detail', 'message', 'downloads']) {
     document.getElementById('astro-admin-' + id)?.replaceChildren();
   }
 }
@@ -92,7 +92,48 @@ async function astroRefresh(view) {
   astroRenderUsers();
 }
 
+/* Preuzimanje: Windows instalacija izravno, mobitel preko stranice za preuzimanje (prijava + upute za iPhone/Android). */
+async function astroLoadDownloads() {
+  const root = document.getElementById('astro-admin-downloads');
+  if (!root) return;
+  let data;
+  try { data = await astroRequest('downloads'); } catch { root.replaceChildren(); return; }
+  root.replaceChildren();
+  const card = (title, note) => {
+    const box = astroEl('div', null, root);
+    box.className = 'astro-dl-card';
+    astroEl('h4', title, box);
+    const actions = astroEl('div', null, box);
+    actions.className = 'astro-dl-actions';
+    astroEl('p', note, box).className = 'astro-dl-note';
+    return actions;
+  };
+  const link = (parent, text, href, primary) => {
+    const a = astroEl('a', text, parent);
+    a.href = href;
+    a.className = 'ap-btn ' + (primary ? 'ap-btn-save' : 'ap-btn-cancel');
+    if (!primary) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  };
+  const win = card('Računalo (Windows)' + (data.version ? ' · verzija ' + data.version : ''),
+    'Pokreni preuzetu datoteku i slijedi upute. Program se poslije sam ažurira.');
+  if (data.windows) link(win, '↓ Preuzmi za Windows', data.windows, true);
+  else astroEl('span', 'Instalacija trenutačno nije dostupna.', win);
+  if (data.page) {
+    const mob = card('Mobitel (iPhone i Android)',
+      'Na mobitelu otvori stranicu, prijavi se i slijedi upute za dodavanje na početni zaslon (iPhone: Safari, Android: Chrome).');
+    link(mob, 'Otvori stranicu za preuzimanje', data.page, false);
+    astroButton(mob, 'Kopiraj poveznicu', async event => {
+      const button = event.currentTarget;
+      try { await navigator.clipboard.writeText(data.page); button.textContent = '✓ Kopirano'; }
+      catch { button.textContent = data.page; }
+      setTimeout(() => { button.textContent = 'Kopiraj poveznicu'; }, 2500);
+    });
+  }
+}
+
 function loadAstroAdmin() {
+  astroLoadDownloads();
   return astroRun(async view => {
     await astroRefresh(view);
     if (view !== astroView) return;
